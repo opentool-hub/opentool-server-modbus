@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentool-server-modbus"
+version = "0.1.0"
+description = "OpenTool Modbus server powered by pymodbus"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "opentool-python==0.2.0",
+  "pymodbus>=3.6,<4"
+]
+
+[project.scripts]
+opentool-server-modbus = "opentool_server_modbus.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+opentool_server_modbus = ["modbus_tool.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

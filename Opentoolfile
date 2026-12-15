@@ -1,0 +1,10 @@
+# args
+ARG BUILD_TOOL_NAME=opentool-server-modbus
+
+# build
+RUN python tool/build_binary.py --name $BUILD_TOOL_NAME || python3 tool/build_binary.py --name $BUILD_TOOL_NAME || py -3 tool/build_binary.py --name $BUILD_TOOL_NAME
+
+# run
+WORKDIR dist
+ENTRYPOINT ["$BUILD_TOOL_NAME"]
+CMD []

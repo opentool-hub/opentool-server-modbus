@@ -1,0 +1,228 @@
+{
+  "opentool": "1.0.0",
+  "info": {
+    "title": "Modbus",
+    "version": "0.1.0",
+    "description": "OpenTool wrapper for Modbus TCP and serial clients powered by pymodbus."
+  },
+  "functions": [
+    {
+      "name": "connectTcp",
+      "description": "Open a Modbus TCP connection and return a handle for later calls.",
+      "parameters": [
+        { "name": "host", "schema": { "type": "string" }, "description": "Modbus TCP host or IP address.", "required": true },
+        { "name": "port", "schema": { "type": "integer" }, "description": "TCP port. Default 502.", "required": false },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Default unit/slave id for this connection. Default server value is 1.", "required": false },
+        { "name": "timeoutS", "schema": { "type": "number" }, "description": "Connection and request timeout in seconds.", "required": false }
+      ],
+      "return": { "name": "connection", "schema": { "$ref": "#/schemas/ConnectionResult" } }
+    },
+    {
+      "name": "connectSerial",
+      "description": "Open a Modbus serial connection and return a handle for later calls.",
+      "parameters": [
+        { "name": "port", "schema": { "type": "string" }, "description": "Serial device path or COM port, such as /dev/ttyUSB0 or COM3.", "required": true },
+        { "name": "baudrate", "schema": { "type": "integer" }, "description": "Serial baudrate. Default 9600.", "required": false },
+        { "name": "bytesize", "schema": { "type": "integer" }, "description": "Data bits. Default 8.", "required": false },
+        { "name": "parity", "schema": { "type": "string", "enum": ["N", "E", "O"] }, "description": "Parity. Default N.", "required": false },
+        { "name": "stopbits", "schema": { "type": "integer" }, "description": "Stop bits. Default 1.", "required": false },
+        { "name": "framer", "schema": { "type": "string", "enum": ["rtu", "ascii"] }, "description": "Serial Modbus framer. Default rtu.", "required": false },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Default unit/slave id for this connection. Default server value is 1.", "required": false },
+        { "name": "timeoutS", "schema": { "type": "number" }, "description": "Connection and request timeout in seconds.", "required": false }
+      ],
+      "return": { "name": "connection", "schema": { "$ref": "#/schemas/ConnectionResult" } }
+    },
+    {
+      "name": "close",
+      "description": "Close one Modbus connection handle.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Handle returned by connectTcp or connectSerial.", "required": true }
+      ],
+      "return": { "name": "closeResult", "schema": { "$ref": "#/schemas/CloseResult" } }
+    },
+    {
+      "name": "readCoils",
+      "description": "Read Modbus coils.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based coil address.", "required": true },
+        { "name": "count", "schema": { "type": "integer" }, "description": "Number of coils to read.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "bits", "schema": { "$ref": "#/schemas/BitReadResult" } }
+    },
+    {
+      "name": "readDiscreteInputs",
+      "description": "Read Modbus discrete inputs.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based input address.", "required": true },
+        { "name": "count", "schema": { "type": "integer" }, "description": "Number of inputs to read.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "bits", "schema": { "$ref": "#/schemas/BitReadResult" } }
+    },
+    {
+      "name": "readHoldingRegisters",
+      "description": "Read Modbus holding registers.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based register address.", "required": true },
+        { "name": "count", "schema": { "type": "integer" }, "description": "Number of registers to read.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "registers", "schema": { "$ref": "#/schemas/RegisterReadResult" } }
+    },
+    {
+      "name": "readInputRegisters",
+      "description": "Read Modbus input registers.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based register address.", "required": true },
+        { "name": "count", "schema": { "type": "integer" }, "description": "Number of registers to read.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "registers", "schema": { "$ref": "#/schemas/RegisterReadResult" } }
+    },
+    {
+      "name": "writeCoil",
+      "description": "Write one Modbus coil.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based coil address.", "required": true },
+        { "name": "value", "schema": { "type": "boolean" }, "description": "Coil value.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "writeResult", "schema": { "$ref": "#/schemas/WriteResult" } }
+    },
+    {
+      "name": "writeRegister",
+      "description": "Write one Modbus holding register.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based register address.", "required": true },
+        { "name": "value", "schema": { "type": "integer" }, "description": "Register value, 0 to 65535.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "writeResult", "schema": { "$ref": "#/schemas/WriteResult" } }
+    },
+    {
+      "name": "writeCoils",
+      "description": "Write multiple Modbus coils.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based starting coil address.", "required": true },
+        { "name": "values", "schema": { "$ref": "#/schemas/BooleanArray" }, "description": "Coil values.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "writeResult", "schema": { "$ref": "#/schemas/WriteResult" } }
+    },
+    {
+      "name": "writeRegisters",
+      "description": "Write multiple Modbus holding registers.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Open connection handle.", "required": true },
+        { "name": "address", "schema": { "type": "integer" }, "description": "Zero-based starting register address.", "required": true },
+        { "name": "values", "schema": { "$ref": "#/schemas/IntegerArray" }, "description": "Register values, each 0 to 65535.", "required": true },
+        { "name": "unitId", "schema": { "type": "integer" }, "description": "Optional unit/slave id override.", "required": false }
+      ],
+      "return": { "name": "writeResult", "schema": { "$ref": "#/schemas/WriteResult" } }
+    },
+    {
+      "name": "getInfo",
+      "description": "Get server info, or info for one connection handle.",
+      "parameters": [
+        { "name": "handle", "schema": { "type": "string" }, "description": "Optional open connection handle.", "required": false }
+      ],
+      "return": { "name": "info", "schema": { "$ref": "#/schemas/InfoResult" } }
+    },
+    {
+      "name": "closeAll",
+      "description": "Close every open Modbus connection.",
+      "parameters": [],
+      "return": { "name": "closeAllResult", "schema": { "$ref": "#/schemas/CloseAllResult" } }
+    }
+  ],
+  "schemas": {
+    "BooleanArray": {
+      "type": "array",
+      "items": { "type": "boolean" }
+    },
+    "IntegerArray": {
+      "type": "array",
+      "items": { "type": "integer" }
+    },
+    "StringArray": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ConnectionResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "transport": { "type": "string" },
+        "target": { "type": "string" },
+        "unitId": { "type": "integer" },
+        "timeoutS": { "type": "number" }
+      }
+    },
+    "CloseResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "closed": { "type": "boolean" }
+      }
+    },
+    "BitReadResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "unitId": { "type": "integer" },
+        "address": { "type": "integer" },
+        "count": { "type": "integer" },
+        "values": { "$ref": "#/schemas/BooleanArray" }
+      }
+    },
+    "RegisterReadResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "unitId": { "type": "integer" },
+        "address": { "type": "integer" },
+        "count": { "type": "integer" },
+        "values": { "$ref": "#/schemas/IntegerArray" }
+      }
+    },
+    "WriteResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "unitId": { "type": "integer" },
+        "address": { "type": "integer" },
+        "count": { "type": "integer" },
+        "written": { "type": "boolean" }
+      }
+    },
+    "InfoResult": {
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "transport": { "type": "string" },
+        "target": { "type": "string" },
+        "unitId": { "type": "integer" },
+        "timeoutS": { "type": "number" },
+        "defaultUnitId": { "type": "integer" },
+        "defaultTimeoutS": { "type": "number" },
+        "handles": { "$ref": "#/schemas/StringArray" },
+        "count": { "type": "integer" }
+      }
+    },
+    "CloseAllResult": {
+      "type": "object",
+      "properties": {
+        "closed": { "type": "integer" },
+        "errors": { "$ref": "#/schemas/StringArray" }
+      }
+    }
+  }
+}
